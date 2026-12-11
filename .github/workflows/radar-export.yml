@@ -39,7 +39,7 @@ env:
 
 jobs:
   publish-export:
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     permissions:
       contents: write # gh release upload — clobra o asset estável do export
     steps:
