@@ -378,7 +378,7 @@ jobs:
   bank-ratchet-shrinks:
     name: Bank ratchet shrinks
     if: ${{ github.event_name != 'push' }}
-    runs-on: sengi-basic-2-ubuntu-2404
+    runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
@@ -510,7 +510,7 @@ jobs:
     name: Baseline headroom
     if: ${{ github.event_name != 'push' }}
     timeout-minutes: 60
-    runs-on: sengi-basic-2-ubuntu-2404
+    runs-on: ${{ (vars.USE_VPS_RUNNER == 'true' && fromJSON('["self-hosted","omni-light"]')) || 'ubuntu-latest' }}
     permissions:
       contents: read
       issues: write

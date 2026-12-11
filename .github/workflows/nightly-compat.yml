@@ -28,7 +28,7 @@ concurrency:
 jobs:
   resolve-branch:
     name: Resolve active release branch
-    runs-on: sengi-basic-2-ubuntu-2404
+    runs-on: ubuntu-latest
     outputs:
       target: ${{ steps.branch.outputs.target }}
     steps:
@@ -88,7 +88,7 @@ jobs:
 
   compat-tests:
     name: Node ${{ matrix.node }} Compat Tests (${{ matrix.shard }}/4)
-    runs-on: sengi-basic-2-ubuntu-2404
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     needs: resolve-branch
     strategy:
@@ -116,7 +116,7 @@ jobs:
 
   report:
     name: Open / update tracking issue on failure
-    runs-on: sengi-basic-2-ubuntu-2404
+    runs-on: ubuntu-latest
     if: ${{ !cancelled() && (needs.compat-tests.result == 'failure' || needs.compat-build-26.result == 'failure') }}
     needs: [resolve-branch, compat-build-26, compat-tests]
     permissions:
